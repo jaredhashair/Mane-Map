@@ -23,50 +23,50 @@
     gtag('config', 'G-4BHLXZM72F');
   </script>
   <style>
-    :root { color-scheme: dark; --tan:#0F0F0F; --cream:#0F0F0F; --ink:#F5F2EC; --panel:#1A1A1A; --muted:#C9C4B8; --faint:#9A958A; --line:#F5F2EC33; }
+    :root { color-scheme: dark; --yellow:#FFD400; --tan:#0A0A0A; --cream:#0A0A0A; --ink:#FFFFFF; --panel:#161616; --muted:#D9D9D9; --faint:#A8A8A8; --line:#FFD40033; }
     * { box-sizing:border-box; }
-    body { margin:0; background:#0F0F0F; color:var(--ink); font-family:'DM Sans',sans-serif; -webkit-font-smoothing:antialiased; }
+    body { margin:0; background:#0A0A0A; color:var(--ink); font-family:'DM Sans',sans-serif; -webkit-font-smoothing:antialiased; }
     main { width:min(100% - 40px,860px); margin:0 auto; padding:36px 0 28px; }
-    .brand { font-size:13px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; }
+    .brand { color:var(--yellow); font-size:13px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; }
     header { margin:40px 0 26px; text-align:center; }
     .salon-logo { margin:0 0 26px; }
-    .salon-logo .toup { font-family:'Oswald',sans-serif; font-size:clamp(38px,8vw,64px); font-weight:800; letter-spacing:.12em; text-transform:uppercase; line-height:1; margin:0; }
+    .salon-logo .toup { color:var(--yellow); font-family:'Oswald',sans-serif; font-size:clamp(38px,8vw,64px); font-weight:800; letter-spacing:.12em; text-transform:uppercase; line-height:1; margin:0; }
     .salon-logo .by { display:flex; align-items:center; gap:16px; justify-content:center; font-family:'Oswald',sans-serif; font-size:20px; font-weight:700; letter-spacing:.42em; margin:10px 0 2px; text-transform:uppercase; }
-    .salon-logo .by::before, .salon-logo .by::after { content:""; height:1px; width:min(120px,22vw); background:var(--ink); }
+    .salon-logo .by::before, .salon-logo .by::after { content:""; height:1px; width:min(120px,22vw); background:var(--yellow); }
     .salon-logo .script { font-family:'Great Vibes',cursive; font-size:clamp(44px,9vw,72px); line-height:1.1; margin:0; }
     .salon-logo .where { color:var(--muted); font-size:14px; margin:10px 0 0; }
-    .salon { font-size:13px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; margin:0 0 10px; }
+    .salon { color:var(--yellow); font-size:13px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; margin:0 0 10px; }
     h1 { font-family:'Oswald',sans-serif; font-size:clamp(32px,5.5vw,46px); font-weight:600; line-height:1.12; margin:0 0 14px; }
     .intro { color:var(--muted); font-size:16px; line-height:1.65; margin:0 auto; max-width:640px; }
     h2 { font-family:'Oswald',sans-serif; font-size:28px; font-weight:600; margin:44px 0 8px; }
     .sub { color:var(--muted); font-size:15px; line-height:1.6; margin:0 0 18px; max-width:640px; }
-    .badge { display:inline-block; background:#F5F2EC; color:#111111; font-size:12px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; padding:5px 10px; border-radius:999px; margin-bottom:12px; }
+    .badge { display:inline-block; background:var(--yellow); color:#000000; font-size:12px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; padding:5px 10px; border-radius:999px; margin-bottom:12px; }
     .video { aspect-ratio:16/9; background:#111; border:1px solid var(--line); border-radius:14px; overflow:hidden; }
     iframe { width:100%; height:100%; display:block; border:0; }
     .hint { color:var(--faint); font-size:13px; line-height:1.6; margin:14px 0 0; }
     .lessons { list-style:none; margin:0; padding:0; display:grid; gap:10px; }
     .lesson { display:flex; gap:14px; align-items:flex-start; background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px; }
-    .num { flex:0 0 30px; height:30px; border-radius:50%; border:1px solid #F5F2EC44; font-weight:700; font-size:14px; display:flex; align-items:center; justify-content:center; }
+    .num { color:var(--yellow); flex:0 0 30px; height:30px; border-radius:50%; border:1px solid var(--yellow); font-weight:700; font-size:14px; display:flex; align-items:center; justify-content:center; }
     .lesson h3 { margin:2px 0 4px; font-size:16px; font-weight:600; }
     .lesson p { margin:0; color:var(--muted); font-size:14px; line-height:1.55; }
-    .lock { margin-left:auto; flex:0 0 auto; color:var(--faint); font-size:12px; font-weight:600; letter-spacing:.04em; text-transform:uppercase; padding-top:6px; }
-    .note { background:var(--cream); border:1px solid #F5F2EC33; border-radius:12px; padding:16px; font-size:14px; line-height:1.6; margin:18px 0 0; }
+    .lock { margin-left:auto; flex:0 0 auto; color:var(--yellow); font-size:12px; font-weight:600; letter-spacing:.04em; text-transform:uppercase; padding-top:6px; }
+    .note { background:var(--cream); border:1px solid var(--yellow); border-radius:12px; padding:16px; font-size:14px; line-height:1.6; margin:18px 0 0; }
     .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:12px; }
     .card { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:18px; }
     .card h3 { margin:0 0 8px; font-size:16px; }
     .card p { margin:0; color:var(--muted); font-size:14px; line-height:1.6; }
-    .price { font-family:'Oswald',sans-serif; font-size:40px; font-weight:700; margin:18px 0 4px; }
+    .price { color:var(--yellow); font-family:'Oswald',sans-serif; font-size:40px; font-weight:700; margin:18px 0 4px; }
     .price span { font-size:16px; color:var(--muted); font-family:'DM Sans',sans-serif; font-weight:500; }
     .steps { list-style:none; margin:0; padding:0; display:grid; gap:10px; }
     .steps li { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px; color:var(--muted); font-size:15px; line-height:1.6; }
-    .steps strong { color:var(--ink); }
-    .buy { background:var(--panel); border:1px solid #F5F2EC55; border-radius:14px; padding:22px; margin-top:18px; }
+    .steps strong { color:var(--yellow); }
+    .buy { background:var(--panel); border:1px solid var(--yellow); border-radius:14px; padding:22px; margin-top:18px; }
     .buy h3 { font-family:'Oswald',sans-serif; font-size:24px; font-weight:600; margin:0 0 8px; }
     .buy p { color:var(--muted); font-size:14px; line-height:1.65; margin:0 0 16px; }
-    .buy a.cta { display:inline-block; background:#F5F2EC; color:#111111; font-weight:700; font-size:16px; text-decoration:none; padding:14px 26px; border-radius:10px; }
+    .buy a.cta { display:inline-block; background:var(--yellow); color:#000000; font-weight:700; font-size:16px; text-decoration:none; padding:14px 26px; border-radius:10px; }
     .buy .terms { color:var(--faint); font-size:13px; line-height:1.65; margin:14px 0 0; }
     footer { margin-top:48px; padding-top:20px; border-top:1px solid var(--line); color:var(--faint); font-size:12px; line-height:1.7; }
-    footer a { color:var(--muted); text-underline-offset:3px; }
+    footer a { color:var(--yellow); text-underline-offset:3px; }
     @media(max-width:480px) { main { width:calc(100% - 28px); padding-top:24px; } header { margin-top:28px; } .video { border-radius:8px; } .lock { display:none; } }
   </style>
 </head>
@@ -121,7 +121,7 @@
       <h2>What you get</h2>
       <p class="sub">A personalized service that helps your clients feel taken care of after they leave, and cuts down the emergency texts.</p>
       <div class="grid">
-        <div class="card"><h3>Your salon's own page</h3><p>A private page with Banxstudio on it, in your black and white barbershop branding. Clients scan the QR code in their take-home kit or visit your custom link.</p></div>
+        <div class="card"><h3>Your salon's own page</h3><p>A private page with Banxstudio on it, in your yellow, black and white barbershop branding. Clients scan the QR code in their take-home kit or visit your custom link.</p></div>
         <div class="card"><h3>QR code for welcome kits</h3><p>Print it, stick it in the kit, done. Clients land straight on the lesson list, no login.</p></div>
         <div class="card"><h3>New lessons as they are filmed</h3><p>Traveling, favorite starter products, and whatever your clients keep asking about gets added to your page.</p></div>
         <div class="card"><h3>Monthly usage report</h3><p>Scans, lessons watched, and repeat visits for your salon, so you can see clients actually using it.</p></div>
