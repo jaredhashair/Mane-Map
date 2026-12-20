@@ -244,6 +244,8 @@
         iframe.setAttribute('data-tracking-init', 'true');
         var lesson = iframe.getAttribute('data-lesson');
         var lastCheck = 0;
+        iframe.src = iframe.getAttribute('data-src');
+        try {
         if (window.playerjs && window.playerjs.Player) {
           var player = new window.playerjs.Player(iframe);
           player.on('play', function () {
@@ -266,7 +268,7 @@
             sendEvent('lesson_complete', iframe);
           });
         }
-        iframe.src = iframe.getAttribute('data-src');
+        } catch (e) { /* Tracking must never block playback. */ }
       }
       var frames = document.querySelectorAll('iframe[data-src][data-lesson]');
       if ('IntersectionObserver' in window) {
