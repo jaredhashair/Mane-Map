@@ -60,6 +60,14 @@
     .steps { list-style:none; margin:0; padding:0; display:grid; gap:10px; }
     .steps li { background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:16px; color:var(--muted); font-size:15px; line-height:1.6; }
     .steps strong { color:var(--ink); }
+    .how { margin:24px 0 0; }
+    .how h3 { font-size:22px; margin:0 0 12px; }
+    .how-steps { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+    .how-steps li { border:1px solid color-mix(in srgb, currentColor 28%, transparent); border-radius:10px; padding:16px; }
+    .how-steps .step-num { display:flex; align-items:center; justify-content:center; width:30px; height:30px; border:1px solid currentColor; border-radius:50%; font-weight:700; font-size:14px; margin-bottom:10px; }
+    .how-steps strong { display:block; font-size:16px; margin-bottom:5px; }
+    .how-steps p { margin:0; font-size:14px; line-height:1.6; opacity:.82; }
+    @media(max-width:640px) { .how-steps { grid-template-columns:1fr; } }
     .buy { background:var(--charcoal); border:1px solid var(--gold); border-radius:6px; padding:22px; margin-top:18px; color:#FFFFFF; }
     .buy h3 { font-family:'Playfair Display',serif; font-size:24px; font-weight:600; margin:0 0 8px; }
     .buy p { color:#EDEDEF; font-size:14px; line-height:1.65; margin:0 0 16px; }
@@ -127,6 +135,14 @@
       </div>
       <p class="price">$750 <span>for the year, per salon</span></p>
       <p class="sub">One price covers unlimited clients for the whole year. Every new install, every maintenance client, same page, same QR code. That is about the cost of one new install client, for a better experience for every client who walks in after.</p>
+      <div class="how">
+        <h3>How it works</h3>
+        <ol class="how-steps">
+          <li><span class="step-num">1</span><strong>Grab the license</strong><p>Checkout takes a minute. Agreement comes right after.</p></li>
+          <li><span class="step-num">2</span><strong>I set up your page</strong><p>Your branded client page, QR card files, and onboarding packet are handled for you.</p></li>
+          <li><span class="step-num">3</span><strong>Share it with clients</strong><p>Drop the QR card in take-home kits or send the link. Clients get all 13 lessons under your salon name.</p></li>
+        </ol>
+      </div>
       <div class="buy">
         <h3>Ready when you are</h3>
         <p>Start your year and your Toupee Chic client page goes live with all 13 lessons ready to share, plus your QR card files for take-home kits. Bonus lessons land on that same page as they are filmed. Your QR code never changes.</p>
