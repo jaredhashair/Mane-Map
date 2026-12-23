@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
   <style>
-    :root { color-scheme:light; --bg:#E5E3DC; --panel:#F7F6F4; --text:#303636; --muted:#5c6464; --faint:#7a8282; --peach:#D4967D; --accent:#EFD0C3; --border:#d8d2c8; }
+    :root { --menu-bg:#F7F6F4; --menu-border:#d8d2c8; --menu-text:#303636; --menu-muted:#5c6464; --menu-accent:#D4967D; --menu-num-bg:#EFD0C3; color-scheme:light; --bg:#E5E3DC; --panel:#F7F6F4; --text:#303636; --muted:#5c6464; --faint:#7a8282; --peach:#D4967D; --accent:#EFD0C3; --border:#d8d2c8; }
     * { box-sizing:border-box; }
     body { margin:0; background:var(--bg); color:var(--text); font-family:'DM Sans',sans-serif; -webkit-font-smoothing:antialiased; }
     main { width:min(100% - 40px,860px); margin:0 auto; padding:36px 0 28px; }
@@ -43,6 +43,18 @@
     .note { background:var(--accent); border:1px solid #e3bda9; border-radius:16px; padding:16px; color:#5c463a; font-size:14px; line-height:1.6; margin:18px 0 0; }
     footer { margin-top:48px; padding-top:20px; border-top:1px solid var(--border); color:var(--faint); font-size:12px; line-height:1.7; text-align:center; }
     @media(max-width:480px) { main { width:calc(100% - 28px); padding-top:24px; } .video { border-radius:12px; } .soon { display:none; } .salon-head img { width:72px; height:72px; } }
+
+    .lesson-menu { margin:0 0 8px; }
+    .lesson-menu > h2 { margin:0 0 6px; }
+    .lesson-menu .menu-sub { margin:0 0 18px; }
+    .menu-group { margin:0 0 18px; }
+    .menu-group h3 { font-size:13px; font-weight:700; letter-spacing:.07em; text-transform:uppercase; color:var(--menu-muted); margin:0 0 8px; }
+    .menu-links { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+    .menu-links a { display:flex; align-items:center; gap:12px; min-height:56px; padding:10px 14px; background:var(--menu-bg); border:1px solid var(--menu-border); border-radius:12px; color:var(--menu-text); text-decoration:none; font-size:15px; font-weight:600; line-height:1.35; }
+    .menu-links a:active { transform:scale(.99); }
+    .menu-num { flex:0 0 30px; height:30px; border-radius:50%; background:var(--menu-num-bg); border:1px solid var(--menu-accent); color:var(--menu-text); font-size:14px; font-weight:700; display:flex; align-items:center; justify-content:center; }
+    section.lesson-section { margin-top:56px; scroll-margin-top:20px; }
+    @media(max-width:640px) { .menu-links { grid-template-columns:1fr; } .menu-links a { min-height:60px; font-size:16px; } }
   </style>
 </head>
 <body>
@@ -59,8 +71,47 @@
       <p class="intro">Step-by-step at-home maintenance videos from The Hair &amp; Toupee Atelier. Open this page at your bathroom mirror, pick the lesson, and follow along. No account, no password.</p>
     </header>
 
-    <section aria-label="Hairline Touchup lesson">
-      <span class="badge">Start here</span>
+    <nav class="lesson-menu" aria-label="Lesson menu">
+      <h2>Jump to a lesson</h2>
+      <p class="sub menu-sub">Tap a lesson to go straight to it. No scrolling past the others with glue on your fingers.</p>
+      <div class="menu-group">
+        <h3>Quick fix</h3>
+        <ul class="menu-links">
+          <li><a href="#lesson-1"><span class="menu-num">1</span><span>Hairline Touchup</span></a></li>
+        </ul>
+      </div>
+      <div class="menu-group">
+        <h3>Take it off and clean</h3>
+        <ul class="menu-links">
+          <li><a href="#lesson-2"><span class="menu-num">2</span><span>Removing Your Hair System</span></a></li>
+          <li><a href="#lesson-3"><span class="menu-num">3</span><span>Cleaning the Poly Base: Dry Method</span></a></li>
+          <li><a href="#lesson-4"><span class="menu-num">4</span><span>Cleaning the Poly Base: Adhesive Remover Method</span></a></li>
+          <li><a href="#lesson-5"><span class="menu-num">5</span><span>How to Shampoo and Condition</span></a></li>
+        </ul>
+      </div>
+      <div class="menu-group">
+        <h3>Put it back on</h3>
+        <ul class="menu-links">
+          <li><a href="#lesson-6"><span class="menu-num">6</span><span>Items You Will Need for Reapplication</span></a></li>
+          <li><a href="#lesson-7"><span class="menu-num">7</span><span>Prepping Your Scalp</span></a></li>
+          <li><a href="#lesson-8"><span class="menu-num">8</span><span>Positioning Your Hair System</span></a></li>
+          <li><a href="#lesson-9"><span class="menu-num">9</span><span>Applying Adhesive Part 1: Front Half</span></a></li>
+          <li><a href="#lesson-10"><span class="menu-num">10</span><span>Applying Adhesive Part 2: Back Half</span></a></li>
+          <li><a href="#lesson-11"><span class="menu-num">11</span><span>Pressing the System Into Place Part 1: Front Half</span></a></li>
+          <li><a href="#lesson-12"><span class="menu-num">12</span><span>Pressing the System Into Place Part 2: Back Half</span></a></li>
+        </ul>
+      </div>
+      <div class="menu-group">
+        <h3>Style</h3>
+        <ul class="menu-links">
+          <li><a href="#lesson-13"><span class="menu-num">13</span><span>Styling Your Hair System</span></a></li>
+        </ul>
+      </div>
+    </nav>
+
+
+    <section class="lesson-section" id="lesson-1" aria-label="Hairline Touchup lesson">
+      <span class="badge">Start here &middot; Lesson 1</span>
       <h2 style="margin-top:0">Hairline Touchup</h2>
       <p class="sub">Lifting the front edge, cleaning old adhesive, and regluing for a clean, natural hairline between salon visits. About 25 minutes, filmed start to finish.</p>
       <div class="video">
@@ -70,7 +121,7 @@
       <p class="hint">Tap the fullscreen button and turn your phone sideways for a bigger view. Captions are on the video, so it works with the sound off.</p>
     </section>
 
-    <section aria-label="Removing Your Hair System lesson">
+    <section class="lesson-section" id="lesson-2" aria-label="Removing Your Hair System lesson">
       <span class="badge">Lesson 2</span>
       <h2 style="margin-top:0">Removing Your Hair System</h2>
       <p class="sub">How to take it off slowly and safely, without tearing the base or your skin. About 11 minutes, filmed start to finish.</p>
@@ -81,7 +132,7 @@
       <p class="hint">Tap the fullscreen button and turn your phone sideways for a bigger view. Captions are on the video, so it works with the sound off.</p>
     </section>
 
-    <section aria-label="Cleaning the Poly Base: Dry Method lesson">
+    <section class="lesson-section" id="lesson-3" aria-label="Cleaning the Poly Base: Dry Method lesson">
       <span class="badge">Lesson 3</span>
       <h2 style="margin-top:0">Cleaning the Poly Base: Dry Method</h2>
       <p class="sub">The no-remover option. Roll the old glue off by hand, gently, edge to center. About 4 minutes, filmed start to finish.</p>
@@ -92,7 +143,7 @@
       <p class="hint">Tap the fullscreen button and turn your phone sideways for a bigger view. Captions are on the video, so it works with the sound off.</p>
     </section>
 
-    <section aria-label="Cleaning the Poly Base: Adhesive Remover Method lesson">
+    <section class="lesson-section" id="lesson-4" aria-label="Cleaning the Poly Base: Adhesive Remover Method lesson">
       <span class="badge">Lesson 4</span>
       <h2 style="margin-top:0">Cleaning the Poly Base: Adhesive Remover Method</h2>
       <p class="sub">Breaking down old glue with citrus remover and hot water, step by step. About 3 minutes, filmed start to finish.</p>
@@ -103,7 +154,7 @@
       <p class="hint">Tap the fullscreen button and turn your phone sideways for a bigger view. Captions are on the video, so it works with the sound off.</p>
     </section>
 
-    <section aria-label="How to Shampoo and Condition lesson">
+    <section class="lesson-section" id="lesson-5" aria-label="How to Shampoo and Condition lesson">
       <span class="badge">Lesson 5</span>
       <h2 style="margin-top:0">How to Shampoo and Condition</h2>
       <p class="sub">Washing the system without drying it out or tangling it. About 5 minutes, filmed start to finish.</p>
@@ -114,7 +165,7 @@
       <p class="hint">Tap the fullscreen button and turn your phone sideways for a bigger view. Captions are on the video, so it works with the sound off.</p>
     </section>
 
-    <section aria-label="Items You Will Need for Reapplication lesson">
+    <section class="lesson-section" id="lesson-6" aria-label="Items You Will Need for Reapplication lesson">
       <span class="badge">Lesson 6</span>
       <h2 style="margin-top:0">Items You Will Need for Reapplication</h2>
       <p class="sub">Everything laid out before you start, so nothing is missing midway through. About 3 minutes, filmed start to finish.</p>
@@ -125,7 +176,7 @@
       <p class="hint">Tap the fullscreen button and turn your phone sideways for a bigger view. Captions are on the video, so it works with the sound off.</p>
     </section>
 
-    <section aria-label="Prepping Your Scalp lesson">
+    <section class="lesson-section" id="lesson-7" aria-label="Prepping Your Scalp lesson">
       <span class="badge">Lesson 7</span>
       <h2 style="margin-top:0">Prepping Your Scalp</h2>
       <p class="sub">Clean, dry, and ready, so the bond actually holds. About 6 minutes, filmed start to finish.</p>
@@ -136,7 +187,7 @@
       <p class="hint">Tap the fullscreen button and turn your phone sideways for a bigger view. Captions are on the video, so it works with the sound off.</p>
     </section>
 
-    <section aria-label="Positioning Your Hair System lesson">
+    <section class="lesson-section" id="lesson-8" aria-label="Positioning Your Hair System lesson">
       <span class="badge">Lesson 8</span>
       <h2 style="margin-top:0">Positioning Your Hair System</h2>
       <p class="sub">The dry lineup before any glue. The step everyone is scared of, slowed down. About 5 minutes, filmed start to finish.</p>
@@ -147,7 +198,7 @@
       <p class="hint">Tap the fullscreen button and turn your phone sideways for a bigger view. Captions are on the video, so it works with the sound off.</p>
     </section>
 
-    <section aria-label="Applying Adhesive Part 1: Front Half lesson">
+    <section class="lesson-section" id="lesson-9" aria-label="Applying Adhesive Part 1: Front Half lesson">
       <span class="badge">Lesson 9</span>
       <h2 style="margin-top:0">Applying Adhesive Part 1: Front Half</h2>
       <p class="sub">Where the glue goes, how much, and how long to let it set. About 12 minutes, filmed start to finish.</p>
@@ -158,7 +209,7 @@
       <p class="hint">Tap the fullscreen button and turn your phone sideways for a bigger view. Captions are on the video, so it works with the sound off.</p>
     </section>
 
-    <section aria-label="Applying Adhesive Part 2: Back Half lesson">
+    <section class="lesson-section" id="lesson-10" aria-label="Applying Adhesive Part 2: Back Half lesson">
       <span class="badge">Lesson 10</span>
       <h2 style="margin-top:0">Applying Adhesive Part 2: Back Half</h2>
       <p class="sub">Same process, back half, without losing your lineup. About 6 minutes, filmed start to finish.</p>
@@ -169,7 +220,7 @@
       <p class="hint">Tap the fullscreen button and turn your phone sideways for a bigger view. Captions are on the video, so it works with the sound off.</p>
     </section>
 
-    <section aria-label="Pressing the System Into Place Part 1: Front Half lesson">
+    <section class="lesson-section" id="lesson-11" aria-label="Pressing the System Into Place Part 1: Front Half lesson">
       <span class="badge">Lesson 11</span>
       <h2 style="margin-top:0">Pressing the System Into Place Part 1: Front Half</h2>
       <p class="sub">Committing the front into wet adhesive, no bubbles, no folds. About 5 minutes, filmed start to finish.</p>
@@ -180,7 +231,7 @@
       <p class="hint">Tap the fullscreen button and turn your phone sideways for a bigger view. Captions are on the video, so it works with the sound off.</p>
     </section>
 
-    <section aria-label="Pressing the System Into Place Part 2: Back Half lesson">
+    <section class="lesson-section" id="lesson-12" aria-label="Pressing the System Into Place Part 2: Back Half lesson">
       <span class="badge">Lesson 12</span>
       <h2 style="margin-top:0">Pressing the System Into Place Part 2: Back Half</h2>
       <p class="sub">Finishing the back and checking the whole bond. About 4 minutes, filmed start to finish.</p>
@@ -191,7 +242,7 @@
       <p class="hint">Tap the fullscreen button and turn your phone sideways for a bigger view. Captions are on the video, so it works with the sound off.</p>
     </section>
 
-    <section aria-label="Styling Your Hair System lesson">
+    <section class="lesson-section" id="lesson-13" aria-label="Styling Your Hair System lesson">
       <span class="badge">Lesson 13</span>
       <h2 style="margin-top:0">Styling Your Hair System</h2>
       <p class="sub">Distilled water, wide tooth comb, and a 30 second morning routine. About 7 minutes, filmed start to finish.</p>
@@ -202,9 +253,9 @@
       <p class="hint">Tap the fullscreen button and turn your phone sideways for a bigger view. Captions are on the video, so it works with the sound off.</p>
     </section>
 
-    <section aria-label="Full lesson library">
-      <h2>The full library</h2>
-      <p class="sub">Every lesson in maintenance order, so you always know what comes next. New lessons appear on this same page as they are ready, so keep your QR card.</p>
+    <section aria-label="Coming soon bonus lessons">
+      <h2>Coming soon</h2>
+      <p class="sub">Bonus lessons are on the way. They will appear on this same page as they are ready, so keep your QR card.</p>
       <ol class="lessons">
         <li class="lesson"><span class="num">+</span><div><h3>Bonus: Traveling With a Hair System</h3><p>Hotels, flights, and hairline stress when you are away from home.</p></div><span class="soon">Coming soon</span></li>
         <li class="lesson"><span class="num">+</span><div><h3>Bonus: Favorite Starter Products</h3><p>The products Jared actually uses, and what each one is for.</p></div><span class="soon">Coming soon</span></li>
