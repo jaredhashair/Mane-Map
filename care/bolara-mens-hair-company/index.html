@@ -37,6 +37,9 @@
     .lesson p { margin:0; color:var(--muted); font-size:14px; line-height:1.55; }
     .soon { margin-left:auto; flex:0 0 auto; color:var(--faint); font-size:12px; font-weight:600; letter-spacing:.04em; text-transform:uppercase; padding-top:6px; text-align:right; }
     .note { background:#1B1812; border:1px solid #C6AE8655; border-radius:12px; padding:16px; color:var(--cream); font-size:14px; line-height:1.6; margin:18px 0 0; }
+    .book-btn { display:inline-flex; align-items:center; justify-content:center; min-height:52px; padding:14px 28px; margin-top:22px; background:var(--gold); color:#0C0C0C; font-weight:700; font-size:16px; text-decoration:none; border-radius:999px; }
+    .book-btn:active { transform:scale(.99); }
+    footer .book-btn { margin:0 0 16px; min-height:48px; padding:12px 24px; font-size:15px; }
     footer { margin-top:48px; padding-top:20px; border-top:1px solid #C6AE8626; color:var(--faint); font-size:12px; line-height:1.7; text-align:center; }
     @media(max-width:480px) { main { width:calc(100% - 28px); padding-top:26px; } .video { border-radius:8px; } .soon { display:none; } }
 
@@ -68,6 +71,7 @@
       <div class="rule"></div>
       <h1>Your At-Home Care Library</h1>
       <p class="intro">Step-by-step at-home maintenance videos from BOLARA Men's Hair Company. Open this page at your bathroom mirror, pick the lesson, and follow along. No account, no password.</p>
+      <a class="book-btn" href="https://book.squareup.com/appointments/78y453y0ulaj7e/location/1V1QF11Q7MAX8/services" target="_blank" rel="noopener">Book with BOLARA</a>
     </header>
 
     <nav class="lesson-menu" aria-label="Lesson menu">
@@ -262,7 +266,7 @@
       <p class="note">One honest note: this series is specific to poly systems with water-based adhesives. Thin skin is a version of poly. If you use a different base or adhesive, some steps and timing will differ. Questions about your system: ask BOLARA, they know your head.</p>
     </section>
 
-    <footer>For clients of BOLARA Men's Hair Company.<br>Powered by Mane Map</footer>
+    <footer><a class="book-btn" href="https://book.squareup.com/appointments/78y453y0ulaj7e/location/1V1QF11Q7MAX8/services" target="_blank" rel="noopener">Book appointment</a><br>For clients of BOLARA Men's Hair Company.<br>Powered by Mane Map</footer>
   </main>
   <script>
     // Lesson tracking attaches only after each iframe has loaded on its own.
