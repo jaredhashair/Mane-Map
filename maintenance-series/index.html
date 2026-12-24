@@ -7,13 +7,13 @@
      Positioning: assist between appointments, never replace or undermine the salon.
      Salon is the specialist partner. Salon clients get it included through a licensed salon.
      Vertical captioned VSL on Bunny, direct src iframe, tracking deferred after load.
-     Beehiiv waitlist form embedded directly for least friction. -->
+     Buy button links to Gumroad checkout. -->
 <meta name="robots" content="noindex, nofollow">
-<title>At-Home Maintenance Series Waitlist | Jared Has Hair</title>
-<meta name="description" content="Your hairline lifted. Your salon is closed. Maintenance at $125 to $175 a visit adds up. 13 step-by-step videos, about 95 minutes, $147 one time, about the cost of one appointment. An assist between visits, not a replacement for your salon. Join the waitlist.">
+<title>At-Home Maintenance Series | Jared Has Hair</title>
+<meta name="description" content="Your hairline lifted. Your salon is closed. Maintenance at $125 to $175 a visit adds up. 13 step-by-step videos, about 95 minutes, $147 one time, about the cost of one appointment. An assist between visits, not a replacement for your salon. Watch tonight.">
 <link rel="canonical" href="https://manemap.com/maintenance-series/">
 <meta property="og:title" content="Your hairline lifted. Your salon is closed.">
-<meta property="og:description" content="Maintenance at $125 to $175 a visit adds up. 13 videos, about 95 minutes, $147 one time. Confidence between appointments. Join the waitlist.">
+<meta property="og:description" content="Maintenance at $125 to $175 a visit adds up. 13 videos, about 95 minutes, $147 one time. Confidence between appointments. Watch tonight.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://manemap.com/maintenance-series/">
 <link rel="icon" type="image/png" href="/favicon.png">
@@ -112,7 +112,7 @@ footer .powered a{color:#ccccdd}
 <body>
 <nav>
   <a class="logo" href="/maintenance-series/">JARED HAS <span>HAIR</span></a>
-  <span class="nav-note">Waitlist open</span>
+  <span class="nav-note">Watch tonight</span>
 </nav>
 
 <header class="hero">
@@ -136,9 +136,10 @@ footer .powered a{color:#ccccdd}
       <span class="fact"><strong>An assist</strong> between appointments, not a salon replacement</span>
     </div>
 
-    <section class="waitlist" id="waitlist" aria-label="Join the waitlist">
-      <iframe src="https://subscribe-forms.beehiiv.com/f48b0567-8da0-4c09-8456-b3656cc8e9ab?utm_source=manemap&utm_medium=landing&utm_campaign=maintenance-series-waitlist" class="beehiiv-embed" data-test-id="beehiiv-embed" frameborder="0" scrolling="no" style="width:100%;margin:0;border-radius:0;background:transparent;box-shadow:none;max-width:100%"></iframe>
-    </section>
+    <div class="final-cta" id="buy">
+      <a class="cta" href="https://hashair.gumroad.com/l/at-home-maintenance-series">Show me how</a>
+      <p class="cta-note">$147 one time. 30-day money-back guarantee. Watch tonight.</p>
+    </div>
   </div>
 </header>
 
@@ -180,7 +181,7 @@ footer .powered a{color:#ccccdd}
         <p><strong>What kind of system is this for?</strong> Poly systems with water-based adhesives, which is what I wear. Different setup? Check with your specialist first.</p>
         <p><strong>I have never done this myself. Is that okay?</strong> That is who I filmed it for. Watch the one lesson you need, pause it, copy me. You'll find techniques that you find work best for you, but I'm here to help you get started and walk you through exactly how I do it.</p>
         <p><strong>What products do I need?</strong> The series includes my product list, the exact stuff I use, on a page I keep updated. Only stuff I actually use.</p>
-        <p><strong>When does it open, and what does it cost?</strong> $147 one time, about the cost of one maintenance appointment. I'll email you when it launches, with updates to the series, and once in a while when I make something new. No newsletter.</p>
+        <p><strong>How do I get it, and what does it cost?</strong> $147 one time, about the cost of one maintenance appointment. Checkout is through Gumroad. Your receipt email has your View content link, and the Gumroad app keeps the series in your Library.</p>
       </div>
     </details>
 
@@ -220,8 +221,8 @@ footer .powered a{color:#ccccdd}
     </div>
 
     <div class="final-cta">
-      <a class="cta" href="#waitlist">Email me when it opens</a>
-      <p class="cta-note" style="color:#77778c">I'll email you when it launches, with updates to the series, and once in a while when I make something new. No newsletter.</p>
+      <a class="cta" href="https://hashair.gumroad.com/l/at-home-maintenance-series">Show me how</a>
+      <p class="cta-note" style="color:#77778c">$147 one time. 30-day money-back guarantee.</p>
     </div>
   </div>
 </section>
@@ -232,10 +233,10 @@ footer .powered a{color:#ccccdd}
   <p class="powered">Powered by Mane Map · <a href="/">Find a specialist</a></p>
 </footer>
 
-<div class="sticky-cta"><a href="#waitlist">Join the waitlist · $147 at launch</a></div>
+<div class="sticky-cta"><a href="https://hashair.gumroad.com/l/at-home-maintenance-series">Show me how · $147</a></div>
 
   <script>
-    // Light tracking only. Playback and the form never depend on this script:
+    // Light tracking only. Playback and buying never depend on this script:
     // the Bunny iframe carries direct src in HTML and tracking attaches after load.
     (function () {
       function send(name, params) {
@@ -244,7 +245,7 @@ footer .powered a{color:#ccccdd}
           var p = { page_type: 'maintenance_series', video_title: 'Maintenance Series VSL' };
           if (params) { for (var k in params) p[k] = params[k]; }
           window.gtag('event', name, p);
-        } catch (e) { /* Tracking must never block playback or signup. */ }
+        } catch (e) { /* Tracking must never block playback or buying. */ }
       }
       function attach() {
         try {
@@ -269,19 +270,10 @@ footer .powered a{color:#ccccdd}
               if (completed) return; completed = true; send('vsl_complete');
             });
           }
-          var waitlist = document.getElementById('waitlist');
-          if (waitlist && 'IntersectionObserver' in window) {
-            var seen = false;
-            var io = new IntersectionObserver(function (entries) {
-              entries.forEach(function (entry) {
-                if (!seen && entry.isIntersecting) {
-                  seen = true; send('waitlist_view'); io.disconnect();
-                }
-              });
-            }, { threshold: 0.4 });
-            io.observe(waitlist);
-          }
-        } catch (e) { /* Tracking must never block playback or signup. */ }
+          document.querySelectorAll('a[href*="hashair.gumroad.com/l/at-home-maintenance-series"]').forEach(function (a) {
+            a.addEventListener('click', function () { send('buy_click'); });
+          });
+        } catch (e) { /* Tracking must never block playback or buying. */ }
       }
       function loadPlayerJs() {
         try {
@@ -291,7 +283,7 @@ footer .powered a{color:#ccccdd}
           sc.onload = attach;
           sc.onerror = attach;
           document.body.appendChild(sc);
-        } catch (e) { /* Tracking must never block playback or signup. */ }
+        } catch (e) { /* Tracking must never block playback or buying. */ }
       }
       if (document.readyState === 'complete') { setTimeout(loadPlayerJs, 3000); }
       else { window.addEventListener('load', function () { setTimeout(loadPlayerJs, 3000); }); }
