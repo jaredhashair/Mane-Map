@@ -32,98 +32,57 @@
   }
 </script>
 <style>
-:root{
-  --teal:#1DC8C8; --teal-dark:#0F9999; --charcoal:#141420; --charcoal-mid:#1e1e2e;
-  --off-white:#F7F7F5; --muted:#888899; --border:rgba(255,255,255,0.1);
-  --border-light:rgba(0,0,0,0.09); --body-muted:#55556a;
-}
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'DM Sans',sans-serif;background:var(--charcoal);color:#fff;-webkit-font-smoothing:antialiased;line-height:1.55}
-nav{height:60px;padding:0 1.25rem;display:flex;align-items:center;justify-content:space-between;max-width:1080px;margin:0 auto}
-.logo{font-family:'Syne',sans-serif;font-size:18px;font-weight:800;letter-spacing:0.05em;color:#fff;text-decoration:none}
-.logo span{color:var(--teal)}
-.nav-note{font-size:13px;color:var(--muted);letter-spacing:0.08em;text-transform:uppercase;font-weight:600}
-.hero{padding:1.2rem 1.25rem 2.6rem;text-align:left}
-.hero-inner{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:1.05fr 0.75fr;gap:2.5rem;align-items:center}
-.hero-copy{min-width:0}
-.price-line{display:flex;flex-wrap:wrap;align-items:center;gap:0.7rem;margin-top:1.2rem}
-.price{font-family:'Syne',sans-serif;font-size:34px;font-weight:800;color:#fff;line-height:1}
-.price small{font-family:'DM Sans',sans-serif;font-size:15px;font-weight:600;color:#d7d7e6}
-.guarantee{background:#fff;color:var(--charcoal);border-radius:100px;padding:6px 12px;font-size:13px;font-weight:800}
-.eyebrow{color:var(--teal);font-weight:700;font-size:13px;letter-spacing:0.14em;text-transform:uppercase;margin-bottom:0.9rem}
-h1{font-family:'Syne',sans-serif;font-size:clamp(34px,5.6vw,58px);font-weight:800;line-height:1.04;letter-spacing:-0.01em}
-h1 .teal{color:var(--teal)}
-.sub{margin:1rem 0 0;font-size:18px;color:#ccccdd;max-width:36rem}
-.sub strong{color:#fff}
-.video{margin:0 auto;width:min(100%,360px);border-radius:18px;overflow:hidden;border:1px solid var(--border);aspect-ratio:9/16;background:#000;box-shadow:0 18px 50px rgba(0,0,0,0.35)}
-.video iframe{width:100%;height:100%;display:block;border:0;background:#000}
-.facts{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:0.55rem;margin-top:1.2rem}
-.fact{border:1px solid var(--border);border-radius:100px;padding:7px 14px;font-size:14px;color:#ccccdd}
-.fact strong{color:#fff}
-.cta{display:inline-block;margin-top:1.5rem;background:var(--teal);color:var(--charcoal);text-decoration:none;font-weight:800;font-size:18px;padding:17px 38px;border-radius:100px}
-.cta:hover{background:#3ad6d6}
-.cta-note{margin-top:0.75rem;font-size:14px;color:#d7d7e6;font-weight:600}
-.included{display:grid;grid-template-columns:repeat(4,1fr);gap:0.8rem;margin-bottom:1.6rem}
-.included div{background:#fff;border:1px solid var(--border-light);border-radius:14px;padding:1rem}
-.included h3{font-family:'Syne',sans-serif;font-size:15px;margin-bottom:0.3rem}
-.included p{font-size:14px;color:var(--body-muted)}
-.runtime{float:right;color:#77778c;font-size:13px;font-weight:700;margin-left:0.7rem}
-.waitlist{margin:1.5rem auto 0;width:100%;max-width:440px;scroll-margin:20px 0 120px}
-.waitlist iframe{display:block;width:100%!important;height:420px!important;min-height:420px!important;max-width:100%}
-.below{background:var(--off-white);color:var(--charcoal);padding:2.6rem 1.25rem 3rem}
-.below-inner{max-width:820px;margin:0 auto}
-.below h2{font-family:'Syne',sans-serif;font-size:clamp(24px,3.4vw,34px);font-weight:800;line-height:1.12;margin-bottom:0.6rem}
-.below .intro{color:var(--body-muted);font-size:16px;margin-bottom:1.6rem;max-width:38rem}
-details.block{background:#fff;border:1px solid var(--border-light);border-radius:16px;padding:1.15rem 1.3rem;margin-bottom:0.8rem}
-details.block summary{cursor:pointer;font-family:'Syne',sans-serif;font-weight:700;font-size:18px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem}
-details.block summary::-webkit-details-marker{display:none}
-details.block summary::after{content:"+";color:var(--teal-dark);font-size:24px;font-weight:800;line-height:1}
-details.block[open] summary::after{content:"-"}
-.block-body{margin-top:1rem;color:var(--body-muted);font-size:16px}
-.block-body p{margin-bottom:0.8rem}
-.block-body p strong{color:var(--charcoal)}
-.pain-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.8rem}
-.pain{border:1px solid var(--border-light);border-radius:14px;padding:1rem}
-.pain h3{font-family:'Syne',sans-serif;font-size:16px;margin-bottom:0.3rem;color:var(--charcoal)}
-.pain p{font-size:15px;margin:0}
-.lessons{columns:2;column-gap:2.6rem;list-style:none;counter-reset:lesson}
-.lessons li{counter-increment:lesson;padding:0.55rem 0 0.55rem 2.3rem;position:relative;border-bottom:1px solid var(--border-light);font-size:15px;color:var(--charcoal);break-inside:avoid}
-.lessons li::before{content:counter(lesson);position:absolute;left:0;top:0.45rem;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--charcoal);color:var(--teal);font-size:12px;font-weight:700}
-.draft-flag{display:inline-block;background:#fff3cd;color:#7a5b00;border:1px solid #ecd27a;border-radius:100px;padding:3px 11px;font-size:12px;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;margin-bottom:0.7rem}
-.fine{margin-top:1.8rem;font-size:14px;color:#77778c}
-.fine p{margin-bottom:0.65rem}
-.fine strong{color:var(--charcoal)}
-.final-cta{text-align:center;margin-top:2.2rem}
-.final-cta .cta{margin-top:0}
-footer{background:var(--charcoal);color:#ccccdd;padding:2.2rem 1.25rem;font-size:14px;text-align:center}
-footer .logo{display:inline-block;margin-bottom:0.6rem}
-footer .powered{font-size:12px;color:var(--muted);margin-top:0.45rem}
-footer .powered a{color:#ccccdd}
+:root{--teal:#1DC8C8;--teal-dark:#0B7F7F;--navy:#141420;--off:#F7F7F5;--muted:#5B5B6B;--line:#E3E3DE}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--off);color:var(--navy);line-height:1.6;-webkit-font-smoothing:antialiased}
+nav{height:64px;padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;max-width:1040px;margin:auto}
+.logo{font-family:'Syne',sans-serif;font-size:17px;font-weight:800;letter-spacing:.05em;color:var(--navy);text-decoration:none}
+.logo span{color:var(--teal-dark)}
+.nav-note{font-size:13px;color:var(--muted)}
+.hero{padding:3.5rem 1.5rem 4rem}
+.hero-inner{max-width:1040px;margin:auto;display:grid;grid-template-columns:1.1fr .65fr;gap:4rem;align-items:center}
+.eyebrow{color:var(--teal-dark);font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:1rem}
+h1{font-family:'Syne',sans-serif;font-size:clamp(36px,5vw,56px);line-height:1.08;font-weight:800}
+h1 .teal{color:var(--teal-dark)}
+.sub{margin-top:1.4rem;font-size:19px;color:#343444;max-width:34rem}
+.includes{margin-top:1.6rem;list-style:none;color:#343444}
+.includes li{padding:.35rem 0 .35rem 1.4rem;position:relative}
+.includes li:before{content:"✓";position:absolute;left:0;color:var(--teal-dark);font-weight:800}
+.price-line{margin-top:2rem;font-size:17px;color:var(--muted)}
+.price{font-family:'Syne',sans-serif;font-size:32px;font-weight:800;color:var(--navy)}
+.cta{display:inline-block;margin-top:1rem;background:var(--teal);color:var(--navy);text-decoration:none;font-weight:800;font-size:17px;padding:16px 32px;border-radius:12px}
+.cta-note{margin-top:.7rem;font-size:14px;color:var(--muted)}
+.video{width:min(100%,320px);margin:auto;border-radius:16px;overflow:hidden;aspect-ratio:9/16;background:#000}
+.video iframe{width:100%;height:100%;display:block;border:0}
+.below{padding:1rem 1.5rem 4rem}
+.below-inner{max-width:760px;margin:auto}
+.below h2{font-family:'Syne',sans-serif;font-size:30px;margin-bottom:.5rem}
+.intro{color:var(--muted);margin-bottom:2rem}
+details.block{border-top:1px solid var(--line);padding:1.3rem 0}
+details.block:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-family:'Syne',sans-serif;font-weight:700;font-size:18px;list-style:none;display:flex;justify-content:space-between}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--teal-dark);font-size:22px}
+details[open] summary:after{content:"-"}
+.block-body{margin-top:1rem;color:#343444}
+.block-body p{margin-bottom:.9rem}
+.pain{margin-bottom:1.2rem}.pain h3{font-size:16px}
+.lessons{list-style:none;counter-reset:l}
+.lessons li{counter-increment:l;padding:.65rem 0 .65rem 2rem;position:relative;border-bottom:1px solid var(--line)}
+.lessons li:before{content:counter(l);position:absolute;left:0;color:var(--muted);font-size:13px;font-weight:700}
+.runtime{float:right;color:var(--muted);font-size:13px}
+.fine{margin-top:2.5rem;color:var(--muted);font-size:14px}.fine p{margin-bottom:.7rem}
+.final-cta{margin-top:2.5rem}
+footer{background:var(--navy);color:#D8D8E2;padding:2.5rem 1.5rem;text-align:center;font-size:14px}
+footer .logo{color:#fff}footer .logo span{color:var(--teal)}
+.powered{margin-top:.5rem;color:#9A9AAC}.powered a{color:#D8D8E2}
 .sticky-cta{display:none}
-@media (max-width:820px){
-  .nav-note{display:none}
-  .hero{padding:0.6rem 1rem 2.2rem}
-  .hero-inner{grid-template-columns:1fr;gap:1.4rem}
-  h1{font-size:36px}
-  .video{width:min(100%,320px)}
-  .included{grid-template-columns:1fr 1fr}
-  .facts{display:grid;grid-template-columns:1fr 1fr}
-  .fact{text-align:center;padding:8px 8px;font-size:13px}
-  .eyebrow{font-size:11px;margin-bottom:0.6rem}
-  .sub-secondary{font-size:15px}
-  .final-cta{text-align:left}
-  .waitlist{max-width:440px}
-  .waitlist iframe{height:520px!important;min-height:520px!important}
-  .sub{font-size:16px}
-  .pain-grid{grid-template-columns:1fr}
-  .lessons{columns:1}
-  .cta{display:block;width:100%;text-align:center;padding:16px 20px}
-  body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
-  .sticky-cta{display:block;position:fixed;left:0;right:0;bottom:0;z-index:100;padding:12px 1.25rem calc(12px + env(safe-area-inset-bottom));background:rgba(20,20,32,0.96);border-top:1px solid var(--border)}
-  .sticky-cta a{display:block;text-align:center;background:var(--teal);color:var(--charcoal);text-decoration:none;padding:14px;border-radius:100px;font-weight:800;font-size:16px}
-}
-@media (max-width:480px){
-  .waitlist iframe{height:560px!important;min-height:560px!important}
+@media(max-width:820px){
+.nav-note{display:none}.hero{padding:2rem 1.25rem 3rem}.hero-inner{grid-template-columns:1fr;gap:2.5rem}
+h1{font-size:38px}.sub{font-size:17px}.cta{display:block;text-align:center}
+body{padding-bottom:88px}
+.sticky-cta{display:block;position:fixed;left:0;right:0;bottom:0;padding:12px 1.25rem calc(12px + env(safe-area-inset-bottom));background:rgba(247,247,245,.97);border-top:1px solid var(--line);z-index:100}
+.sticky-cta a{display:block;text-align:center;background:var(--teal);color:var(--navy);text-decoration:none;padding:14px;border-radius:12px;font-weight:800}
 }
 </style>
 </head>
@@ -141,21 +100,14 @@ footer .powered a{color:#ccccdd}
     <p class="sub"><strong>Get the At-Home Maintenance Series: 13 step-by-step videos, a printable mirror checklist, and my exact product list for $147 one time.</strong> Hair system maintenance can't always wait until your next salon appointment.</p>
 
 
-    <div class="price-line"><span class="price">$147 <small>one time</small></span><span class="guarantee">30-day money-back guarantee</span></div>
-    <div class="facts">
-      <span class="fact"><strong>13 step-by-step videos</strong> · about 95 minutes</span>
-      <span class="fact"><strong>$147 one time, about cost of one maintenance appointment</strong></span>
-      <span class="fact">Made for poly systems with water-based adhesives.</span>
-      <span class="fact"><strong>Printable mirror checklist</strong> included</span>
-      <span class="fact"><strong>Exact product list</strong> included</span>
-      <span class="fact"><strong>An assist</strong> between appointments, not a salon replacement</span>
-    </div>
+    <p class="price-line"><span class="price">$147</span> one time, about the cost of one maintenance appointment<br>30-day money-back guarantee</p>
+    <ul class="includes"><li>13 step-by-step videos, about 95 minutes</li><li>Printable mirror checklist</li><li>Exact product list</li><li>For poly systems with water-based adhesives</li></ul>
 
     <div class="final-cta" id="buy">
       <a class="cta" href="https://hashair.gumroad.com/l/at-home-maintenance-series">Get the series for $147</a>
-      <p class="cta-note">$147 one time. 30-day money-back guarantee. Watch tonight.</p>
+      <p class="cta-note">Watch tonight.</p>
     </div>
-    <p class="sub sub-secondary">For two years, I've tested at-home maintenance techniques on my own hair system. This is what actually works. <strong>Confidence between appointments.</strong> Fewer panic visits. Your salon is still your specialist. This is the assist in between.</p>
+    <p class="cta-note">An assist between appointments. Your salon stays your specialist.</p>
    </div>
     <div class="video">
       <!-- Bunny VSL guid fdb3f054-1791-4db8-b1ad-216132ba64d0. Library 845246. -->
@@ -168,9 +120,6 @@ footer .powered a{color:#ccccdd}
   <div class="below-inner">
     <h2>Want the details?</h2>
     <p class="intro">Everything else lives down here. Open what you care about, skip the rest.</p>
-
-    <div class="included">
-      <div><h3>13 step-by-step videos</h3><p>About 95 minutes, watch the lesson you need tonight.</p></div>
       <div><h3>Mirror checklist</h3><p>Printable checklist included for touchup and reapplication.</p></div>
       <div><h3>Exact product list</h3><p>The products Jared personally uses, grouped by job.</p></div>
       <div><h3>Salon assist</h3><p>For poly systems with water-based adhesives. Your salon stays your specialist.</p></div>
@@ -250,7 +199,7 @@ footer .powered a{color:#ccccdd}
 
     <div class="final-cta">
       <a class="cta" href="https://hashair.gumroad.com/l/at-home-maintenance-series">Get the series for $147</a>
-      <p class="cta-note" style="color:#77778c">$147 one time. 30-day money-back guarantee.</p>
+      <p class="cta-note">$147 one time. 30-day money-back guarantee.</p>
     </div>
   </div>
 </section>
