@@ -41,8 +41,8 @@
     h2 { font-family:'DM Sans',sans-serif; font-size:28px; font-weight:600; margin:44px 0 8px; }
     .sub { color:var(--muted); font-size:15px; line-height:1.6; margin:0 0 18px; max-width:640px; }
     .badge { display:inline-block; background:var(--charcoal); color:#FFFFFF; border:1px solid var(--gold); font-size:12px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; padding:5px 10px; border-radius:3px; margin-bottom:12px; }
-    .video { aspect-ratio:16/9; background:#161616; border:1px solid var(--gold); border-radius:6px; overflow:hidden; }
-    iframe { width:100%; height:100%; display:block; border:0; }
+    .video { position:relative; width:100%; aspect-ratio:16/9; background:#161616; border:1px solid var(--gold); border-radius:6px; overflow:hidden; }
+    .video iframe { position:absolute; inset:0; width:100%; height:100%; display:block; border:0; }
     .hint { color:var(--faint); font-size:13px; line-height:1.6; margin:14px 0 0; }
     .lessons { list-style:none; margin:0; padding:0; display:grid; gap:10px; }
     .lesson { display:flex; gap:14px; align-items:flex-start; background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:16px; }
@@ -73,6 +73,7 @@
     .buy p { color:#EDEDED; font-size:14px; line-height:1.65; margin:0 0 16px; }
     .buy a.cta { display:inline-block; background:#E3B505; color:#141310; border:1px solid var(--gold); font-weight:700; font-size:15px; letter-spacing:.06em; text-transform:uppercase; text-decoration:none; padding:14px 26px; border-radius:3px; }
     .buy .terms { color:#C9C9C9; font-size:13px; line-height:1.65; margin:14px 0 0; }
+    .buy .terms a { color:#E3B505; font-weight:700; text-underline-offset:3px; }
     footer { margin-top:48px; padding-top:20px; border-top:1px solid var(--line); color:var(--faint); font-size:12px; line-height:1.7; }
     footer a { color:var(--muted); text-underline-offset:3px; }
     @media(max-width:480px) { main { width:calc(100% - 28px); padding-top:24px; } header { margin-top:28px; } .video { border-radius:8px; } .lock { display:none; } }
@@ -100,7 +101,7 @@
       <p class="sub">Lifting the front edge, cleaning old adhesive, and regluing for a clean, natural hairline between salon visits. 24:53, filmed start to finish.</p>
       <div class="video">
         <!-- Bunny salon-ending Hairline Touchup guid 7c5afe55-345b-4c82-948f-5da65a115232. Library 845246. -->
-        <iframe src="https://player.mediadelivery.net/embed/845246/7c5afe55-345b-4c82-948f-5da65a115232?autoplay=false&amp;loop=false&amp;muted=false&amp;preload=true&amp;responsive=true" title="Hairline Touchup lesson" loading="lazy" allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen;" allowfullscreen webkitallowfullscreen mozallowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        <iframe src="https://player.mediadelivery.net/embed/845246/7c5afe55-345b-4c82-948f-5da65a115232?autoplay=false&amp;loop=false&amp;muted=false&amp;preload=true&amp;responsive=true" title="Hairline Touchup lesson" loading="eager" allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen;" allowfullscreen webkitallowfullscreen mozallowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
       </div>
       <p class="hint">Turn your phone sideways for a bigger view. Captions are on the video, so it works with the sound off.</p>
     </section>
