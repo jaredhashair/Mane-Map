@@ -48,10 +48,8 @@ h1 .teal{color:var(--teal-dark)}
 .includes{margin-top:1.6rem;list-style:none;color:#343444}
 .includes li{padding:.35rem 0 .35rem 1.4rem;position:relative}
 .includes li:before{content:"✓";position:absolute;left:0;color:var(--teal-dark);font-weight:800}
-.price-line{margin-top:2rem;font-size:17px;color:var(--muted);line-height:1.45}
-.price-line span{display:block}
-.price-line .price-main{display:flex;align-items:baseline;gap:.5rem;flex-wrap:nowrap;white-space:nowrap}
-.price{font-family:'Syne',sans-serif;font-size:32px;font-weight:800;color:#087A6B}
+.price-line{margin-top:1.6rem;font-size:16px;color:var(--muted);line-height:1.4;display:flex;align-items:baseline;gap:.45rem;flex-wrap:nowrap;white-space:nowrap}
+.price{font-family:'Syne',sans-serif;font-size:26px;font-weight:800;color:#087A6B}
 .cta{display:inline-block;margin-top:1rem;background:var(--teal);color:var(--navy);text-decoration:none;font-weight:800;font-size:17px;padding:16px 32px;border-radius:12px}
 .cta-note{margin-top:.7rem;font-size:14px;color:var(--muted)}
 .video{width:min(100%,320px);margin:auto;border-radius:16px;overflow:hidden;aspect-ratio:9/16;background:#000}
@@ -83,7 +81,8 @@ footer .logo{color:#fff}footer .logo span{color:var(--teal)}
 .nav-note{display:none}.hero{padding:2rem 1.25rem 3rem}.hero-inner{grid-template-columns:1fr;gap:2.5rem}
 h1{font-size:38px}.sub{font-size:17px}.cta{display:block;text-align:center}
 body{padding-bottom:88px}
-.sticky-cta{display:block;position:fixed;left:0;right:0;bottom:0;padding:12px 1.25rem calc(12px + env(safe-area-inset-bottom));background:rgba(247,247,245,.97);border-top:1px solid var(--line);z-index:100}
+.sticky-cta{display:block;position:fixed;left:0;right:0;bottom:0;padding:12px 1.25rem calc(12px + env(safe-area-inset-bottom));background:rgba(247,247,245,.97);border-top:1px solid var(--line);z-index:100;transform:translateY(110%);opacity:0;visibility:hidden;pointer-events:none;transition:transform .25s ease,opacity .25s ease,visibility .25s}
+.sticky-cta.visible{transform:none;opacity:1;visibility:visible;pointer-events:auto}
 .sticky-cta a{display:block;text-align:center;background:var(--teal);color:var(--navy);text-decoration:none;padding:14px;border-radius:12px;font-weight:800}
 }
 </style>
@@ -102,7 +101,7 @@ body{padding-bottom:88px}
     <p class="sub"><strong>The At-Home Maintenance Series walks you through the full maintenance cycle: removal, cleaning, scalp prep, reapplication and styling.</strong> Confidence maintaining your system at home between appointments.</p>
 
 
-    <p class="price-line"><span class="price-main"><span class="price">$147</span> one time</span><span>Full start-to-finish series</span><span>30-day money-back guarantee</span></p>
+    <p class="price-line"><span class="price">$147</span> one time · 30-day guarantee</p>
     <ul class="includes"><li>13 step-by-step videos, about 95 minutes</li><li>Full cycle: removal, cleaning, scalp prep, reapplication and styling</li><li>Hairline touchup lesson included</li><li>Printable mirror checklist</li><li>Exact product list</li><li>For poly systems with water-based adhesives</li></ul>
 
     <div class="final-cta" id="buy">
@@ -200,9 +199,9 @@ body{padding-bottom:88px}
       <p><strong>Assist, not replacement.</strong> Nothing here replaces your specialist. Keep your appointments, keep your relationship. This just means the in-between stuff stops running your week.</p>
     </div>
 
-    <div class="final-cta">
+    <div class="final-cta" id="final-buy">
       <a class="cta" href="https://hashair.gumroad.com/l/at-home-maintenance-series">Get the series for $147</a>
-      <p class="cta-note">$147 one time for the full start-to-finish series. 30-day money-back guarantee.</p>
+      <p class="cta-note">$147 one time · 30-day guarantee</p>
     </div>
   </div>
 </section>
@@ -215,6 +214,29 @@ body{padding-bottom:88px}
 
 <div class="sticky-cta"><a href="https://hashair.gumroad.com/l/at-home-maintenance-series">Get the series for $147</a></div>
 
+  <script>
+    // Sticky CTA (mobile): hidden until the hero buy button has scrolled
+    // off the top of the screen, and hidden again while the final buy
+    // button is on screen, so two identical CTAs never show together.
+    (function () {
+      var sticky = document.querySelector('.sticky-cta');
+      var heroBuy = document.getElementById('buy');
+      var finalBuy = document.getElementById('final-buy');
+      if (!sticky || !heroBuy) return;
+      function update() {
+        var pastHero = heroBuy.getBoundingClientRect().bottom < 0;
+        var finalVisible = false;
+        if (finalBuy) {
+          var r = finalBuy.getBoundingClientRect();
+          finalVisible = r.top < window.innerHeight && r.bottom > 0;
+        }
+        sticky.classList.toggle('visible', pastHero && !finalVisible);
+      }
+      window.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+      update();
+    })();
+  </script>
   <script>
     // Light tracking only. Playback and buying never depend on this script:
     // the Bunny iframe carries direct src in HTML and tracking attaches after load.
