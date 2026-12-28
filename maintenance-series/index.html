@@ -48,7 +48,9 @@ h1 .teal{color:var(--teal-dark)}
 .includes{margin-top:1.6rem;list-style:none;color:#343444}
 .includes li{padding:.35rem 0 .35rem 1.4rem;position:relative}
 .includes li:before{content:"✓";position:absolute;left:0;color:var(--teal-dark);font-weight:800}
-.price-line{margin-top:2rem;font-size:17px;color:var(--muted)}
+.price-line{margin-top:2rem;font-size:17px;color:var(--muted);line-height:1.45}
+.price-line span{display:block}
+.price-line .price-main{display:flex;align-items:baseline;gap:.5rem;flex-wrap:nowrap;white-space:nowrap}
 .price{font-family:'Syne',sans-serif;font-size:32px;font-weight:800;color:#087A6B}
 .cta{display:inline-block;margin-top:1rem;background:var(--teal);color:var(--navy);text-decoration:none;font-weight:800;font-size:17px;padding:16px 32px;border-radius:12px}
 .cta-note{margin-top:.7rem;font-size:14px;color:var(--muted)}
@@ -100,7 +102,7 @@ body{padding-bottom:88px}
     <p class="sub"><strong>The At-Home Maintenance Series walks you through the full maintenance cycle: removal, cleaning, scalp prep, reapplication and styling.</strong> Confidence maintaining your system at home between appointments.</p>
 
 
-    <p class="price-line"><span class="price">$147</span> one time for the full start-to-finish series<br>30-day money-back guarantee</p>
+    <p class="price-line"><span class="price-main"><span class="price">$147</span> one time</span><span>Full start-to-finish series</span><span>30-day money-back guarantee</span></p>
     <ul class="includes"><li>13 step-by-step videos, about 95 minutes</li><li>Full cycle: removal, cleaning, scalp prep, reapplication and styling</li><li>Hairline touchup lesson included</li><li>Printable mirror checklist</li><li>Exact product list</li><li>For poly systems with water-based adhesives</li></ul>
 
     <div class="final-cta" id="buy">
